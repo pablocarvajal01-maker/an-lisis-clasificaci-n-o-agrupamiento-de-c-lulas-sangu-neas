@@ -92,7 +92,8 @@ class ExperimentEvaluator:
     def sweep(self, data, clf_names, k_list, log=print):
         rows = []
         n, d = data["X_train"].shape
-        ks = sorted({int(min(k, d, n - 1)) for k in k_list})
+        # k debe ser menor que la dimensión original: con k = d, PCA solo rota los datos y no reduce nada
+        ks = sorted({int(k) for k in k_list if k < min(d, n - 1)})
         for name in clf_names:
             for k in [None] + ks:
                 row, _ = self.evaluate(data, name, k)

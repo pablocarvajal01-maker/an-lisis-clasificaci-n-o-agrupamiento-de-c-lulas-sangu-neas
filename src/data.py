@@ -6,7 +6,18 @@ import numpy as np
 
 from .config import CLASS_NAMES, DATA_DIR, IMG_SIZE, SAMPLES, SEED
 
-ZENODO = "https://zenodo.org/records/10519652/files/{name}?download=1"
+# Zenodo, record oficial de MedMNIST v2/v3. Se prueban varias rutas porque Zenodo a veces
+# rechaza (403) descargas automáticas por una de ellas.
+ZENODO_URLS = (
+    "https://zenodo.org/records/10519652/files/{name}?download=1",
+    "https://zenodo.org/api/records/10519652/files/{name}/content",
+    "https://zenodo.org/record/10519652/files/{name}",
+)
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    "Accept": "application/octet-stream,*/*;q=0.8",
+}
 
 
 class DatasetLoader:
@@ -26,17 +37,25 @@ class DatasetLoader:
 
     def download(self):
         self.root.mkdir(parents=True, exist_ok=True)
-        url = ZENODO.format(name=self.filename)
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        try:
-            with urllib.request.urlopen(req, timeout=120) as r, open(self.path, "wb") as f:
-                shutil.copyfileobj(r, f)
-        except Exception as exc:
-            self.path.unlink(missing_ok=True)
-            raise RuntimeError(
-                f"No se pudo descargar {url}. Bajalo a mano desde https://medmnist.com/ "
-                f"y dejalo como {self.path}"
-            ) from exc
+        tmp = self.path.with_suffix(".part")
+        errors = []
+        for template in ZENODO_URLS:
+            url = template.format(name=self.filename)
+            try:
+                req = urllib.request.Request(url, headers=HEADERS)
+                with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as f:
+                    shutil.copyfileobj(r, f)
+                np.load(tmp).files  # comprueba que sea un .npz válido y no una página HTML
+                tmp.replace(self.path)
+                return
+            except Exception as exc:  # se intenta la siguiente ruta
+                errors.append(f"{url} -> {exc}")
+                tmp.unlink(missing_ok=True)
+        raise RuntimeError(
+            "No se pudo descargar BloodMNIST automáticamente:\n  " + "\n  ".join(errors) +
+            f"\nDescárgalo con el navegador desde {ZENODO_URLS[0].format(name=self.filename)} "
+            f"y guárdalo como {self.path}"
+        )
 
     def load_full(self):
         if not self.path.exists():

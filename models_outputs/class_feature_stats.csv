@@ -1,0 +1,209 @@
+característica,clase,media,desv,mediana
+color__b_mean,Basófilo,0.68119866,0.026598934,0.677328
+color__b_mean,Eosinófilo,0.6808078,0.021287007,0.6794721
+color__b_mean,Eritroblasto,0.71199465,0.02464297,0.71143967
+color__b_mean,Granulocito inmaduro,0.68429476,0.033862848,0.68320847
+color__b_mean,Linfocito,0.70087427,0.025553122,0.696504
+color__b_mean,Monocito,0.68771124,0.028785499,0.6835598
+color__b_mean,Neutrófilo,0.69909894,0.024679998,0.697865
+color__b_mean,Plaquetas,0.7304581,0.014298979,0.7311878
+color__b_std,Basófilo,0.102781765,0.00989488,0.10276075
+color__b_std,Eosinófilo,0.10039984,0.010736074,0.10128231
+color__b_std,Eritroblasto,0.09080881,0.009888441,0.090621576
+color__b_std,Granulocito inmaduro,0.09415604,0.009208949,0.09364881
+color__b_std,Linfocito,0.09719326,0.006823889,0.09805778
+color__b_std,Monocito,0.08462193,0.01152342,0.08315289
+color__b_std,Neutrófilo,0.08606077,0.0071244794,0.08686346
+color__b_std,Plaquetas,0.06068317,0.007303387,0.060864832
+color__g_mean,Basófilo,0.61418205,0.04206271,0.61542773
+color__g_mean,Eosinófilo,0.6336086,0.032745488,0.6333573
+color__g_mean,Eritroblasto,0.7143971,0.04465123,0.7203771
+color__g_mean,Granulocito inmaduro,0.6035414,0.056968417,0.61199117
+color__g_mean,Linfocito,0.6808853,0.031239694,0.6814616
+color__g_mean,Monocito,0.58990204,0.036720134,0.59064746
+color__g_mean,Neutrófilo,0.66569155,0.033576,0.6696327
+color__g_mean,Plaquetas,0.7732905,0.02691173,0.7750431
+color__g_std,Basófilo,0.28302145,0.016262213,0.28368044
+color__g_std,Eosinófilo,0.26410455,0.01656368,0.26451647
+color__g_std,Eritroblasto,0.22391042,0.02774232,0.22031966
+color__g_std,Granulocito inmaduro,0.2686777,0.020835502,0.26760352
+color__g_std,Linfocito,0.25932586,0.013165921,0.2595479
+color__g_std,Monocito,0.25921002,0.022755384,0.25934762
+color__g_std,Neutrófilo,0.23970443,0.012036782,0.23878303
+color__g_std,Plaquetas,0.14935866,0.018966157,0.14741777
+color__green_p10,Basófilo,0.14920263,0.016378187,0.14901961
+color__green_p10,Eosinófilo,0.20917647,0.026381185,0.20784314
+color__green_p10,Eritroblasto,0.39202616,0.15200791,0.42352942
+color__green_p10,Granulocito inmaduro,0.17506535,0.028851176,0.17352942
+color__green_p10,Linfocito,0.16722223,0.0304463,0.16470589
+color__green_p10,Monocito,0.18943138,0.028986003,0.1882353
+color__green_p10,Neutrófilo,0.19859478,0.029289078,0.19411765
+color__green_p10,Plaquetas,0.62367326,0.05733155,0.6313726
+color__green_p25,Basófilo,0.36886275,0.12161235,0.33333334
+color__green_p25,Eosinófilo,0.40709478,0.049899966,0.40392157
+color__green_p25,Eritroblasto,0.6218693,0.0858418,0.63529414
+color__green_p25,Granulocito inmaduro,0.39656538,0.11223893,0.39215687
+color__green_p25,Linfocito,0.6045327,0.065506555,0.6117647
+color__green_p25,Monocito,0.35395753,0.054300457,0.34656864
+color__green_p25,Neutrófilo,0.5906242,0.05527751,0.59607846
+color__green_p25,Plaquetas,0.68969935,0.044467464,0.68235296
+color__green_p50,Basófilo,0.7112942,0.08021568,0.6901961
+color__green_p50,Eosinófilo,0.7141634,0.08474915,0.69411767
+color__green_p50,Eritroblasto,0.8080131,0.076041676,0.827451
+color__green_p50,Granulocito inmaduro,0.6576994,0.10859327,0.6509804
+color__green_p50,Linfocito,0.7799477,0.075929716,0.7764706
+color__green_p50,Monocito,0.6497908,0.066132724,0.6431373
+color__green_p50,Neutrófilo,0.70884967,0.061598577,0.69803923
+color__green_p50,Plaquetas,0.8243464,0.05988129,0.8411765
+color__green_p75,Basófilo,0.86553925,0.04306708,0.8803922
+color__green_p75,Eosinófilo,0.88021564,0.035574093,0.8901961
+color__green_p75,Eritroblasto,0.87946403,0.033247348,0.8901961
+color__green_p75,Granulocito inmaduro,0.85963076,0.062904425,0.8862745
+color__green_p75,Linfocito,0.8858431,0.015658986,0.8862745
+color__green_p75,Monocito,0.82315034,0.07514354,0.85490197
+color__green_p75,Neutrófilo,0.87102944,0.045093983,0.8862745
+color__green_p75,Plaquetas,0.88963723,0.014857734,0.8901961
+color__green_p90,Basófilo,0.8894445,0.022121318,0.89411765
+color__green_p90,Eosinófilo,0.89646405,0.010678058,0.89411765
+color__green_p90,Eritroblasto,0.8945098,0.010337005,0.89411765
+color__green_p90,Granulocito inmaduro,0.89299345,0.02107605,0.89411765
+color__green_p90,Linfocito,0.8953725,0.007827645,0.89411765
+color__green_p90,Monocito,0.8862876,0.028036801,0.89117646
+color__green_p90,Neutrófilo,0.8942157,0.014610044,0.89411765
+color__green_p90,Plaquetas,0.89708495,0.0073671434,0.8980392
+color__r_mean,Basófilo,0.75578487,0.03243435,0.7549412
+color__r_mean,Eosinófilo,0.7887358,0.0265786,0.7907553
+color__r_mean,Eritroblasto,0.83334124,0.043005258,0.8407222
+color__r_mean,Granulocito inmaduro,0.7417023,0.051970053,0.7478578
+color__r_mean,Linfocito,0.80682343,0.027937679,0.8099332
+color__r_mean,Monocito,0.7272855,0.031039378,0.72658646
+color__r_mean,Neutrófilo,0.8013151,0.027859977,0.80349934
+color__r_mean,Plaquetas,0.8972574,0.023884064,0.8998971
+color__r_std,Basófilo,0.25321078,0.01709021,0.25370714
+color__r_std,Eosinófilo,0.21883252,0.017831974,0.22006285
+color__r_std,Eritroblasto,0.21292868,0.027036821,0.20996201
+color__r_std,Granulocito inmaduro,0.23523292,0.022398945,0.23442179
+color__r_std,Linfocito,0.23495072,0.014726684,0.23600754
+color__r_std,Monocito,0.22135349,0.027320245,0.21850456
+color__r_std,Neutrófilo,0.21504226,0.01128755,0.21538639
+color__r_std,Plaquetas,0.1221099,0.019868348,0.1197794
+hsv__h_circ_std,Basófilo,0.8587717,0.12030044,0.8761375
+hsv__h_circ_std,Eosinófilo,0.7688677,0.07506472,0.7742591
+hsv__h_circ_std,Eritroblasto,0.71884656,0.14181988,0.70797074
+hsv__h_circ_std,Granulocito inmaduro,0.8589181,0.14281167,0.8692278
+hsv__h_circ_std,Linfocito,0.77873945,0.095602505,0.79011
+hsv__h_circ_std,Monocito,0.88339823,0.1496903,0.9083593
+hsv__h_circ_std,Neutrófilo,0.71910286,0.08251458,0.7257209
+hsv__h_circ_std,Plaquetas,0.44820225,0.07012608,0.4407786
+hsv__h_cos_mean,Basófilo,0.6492344,0.07520146,0.6654853
+hsv__h_cos_mean,Eosinófilo,0.7261663,0.053701766,0.7339661
+hsv__h_cos_mean,Eritroblasto,0.7423761,0.09600708,0.7628646
+hsv__h_cos_mean,Granulocito inmaduro,0.6068146,0.12216954,0.6309732
+hsv__h_cos_mean,Linfocito,0.7131045,0.064160936,0.7223991
+hsv__h_cos_mean,Monocito,0.5635432,0.08916003,0.5743737
+hsv__h_cos_mean,Neutrófilo,0.74933624,0.07171855,0.7647153
+hsv__h_cos_mean,Plaquetas,0.868232,0.026236804,0.8714541
+hsv__h_sin_mean,Basófilo,-0.14212874,0.17802759,-0.10965948
+hsv__h_sin_mean,Eosinófilo,-0.0786065,0.1306422,-0.056679115
+hsv__h_sin_mean,Eritroblasto,0.06029927,0.18178512,0.088247746
+hsv__h_sin_mean,Granulocito inmaduro,-0.23073532,0.20898286,-0.18879633
+hsv__h_sin_mean,Linfocito,0.018003322,0.18073823,0.0488263
+hsv__h_sin_mean,Monocito,-0.31646296,0.18615907,-0.28996503
+hsv__h_sin_mean,Neutrófilo,-0.060062185,0.15857886,-0.035806436
+hsv__h_sin_mean,Plaquetas,0.23848519,0.066668384,0.24592279
+hsv__s_mean,Basófilo,0.3282526,0.025665361,0.32626665
+hsv__s_mean,Eosinófilo,0.31204024,0.02077685,0.3125804
+hsv__s_mean,Eritroblasto,0.25521675,0.02863587,0.250377
+hsv__s_mean,Granulocito inmaduro,0.31966016,0.03958124,0.31385073
+hsv__s_mean,Linfocito,0.2861946,0.02109618,0.28896824
+hsv__s_mean,Monocito,0.314629,0.020973386,0.31382638
+hsv__s_mean,Neutrófilo,0.27581158,0.015749432,0.27618653
+hsv__s_mean,Plaquetas,0.21885984,0.008311392,0.21853587
+hsv__s_std,Basófilo,0.21095705,0.018018432,0.20850967
+hsv__s_std,Eosinófilo,0.1793337,0.011890646,0.17821121
+hsv__s_std,Eritroblasto,0.15174104,0.026083965,0.14491042
+hsv__s_std,Granulocito inmaduro,0.19788301,0.02078741,0.19214718
+hsv__s_std,Linfocito,0.18848497,0.018389365,0.18536517
+hsv__s_std,Monocito,0.19939692,0.02202664,0.19702516
+hsv__s_std,Neutrófilo,0.179529,0.012439,0.17855072
+hsv__s_std,Plaquetas,0.0750528,0.020146484,0.07432152
+hsv__v_mean,Basófilo,0.8019311,0.027612532,0.80208004
+hsv__v_mean,Eosinófilo,0.81763583,0.023044715,0.8189525
+hsv__v_mean,Eritroblasto,0.8596806,0.03239339,0.8641583
+hsv__v_mean,Granulocito inmaduro,0.7897267,0.03939256,0.79775965
+hsv__v_mean,Linfocito,0.8425528,0.022993315,0.84288216
+hsv__v_mean,Monocito,0.7778653,0.029115926,0.7800518
+hsv__v_mean,Neutrófilo,0.8313254,0.02559871,0.8333194
+hsv__v_mean,Plaquetas,0.903187,0.022303704,0.90525484
+hsv__v_std,Basófilo,0.18182355,0.018619288,0.18416278
+hsv__v_std,Eosinófilo,0.1664464,0.017638635,0.16793126
+hsv__v_std,Eritroblasto,0.15701203,0.018815894,0.15772393
+hsv__v_std,Granulocito inmaduro,0.1699704,0.022523627,0.1739062
+hsv__v_std,Linfocito,0.16765381,0.01579172,0.17078686
+hsv__v_std,Monocito,0.15802674,0.023293555,0.16020602
+hsv__v_std,Neutrófilo,0.15309612,0.013647121,0.15411997
+hsv__v_std,Plaquetas,0.104440294,0.011940364,0.103554115
+shape__area_frac,Basófilo,0.24921224,0.049631882,0.24060059
+shape__area_frac,Eosinófilo,0.24718425,0.065244496,0.25024414
+shape__area_frac,Eritroblasto,0.09758138,0.04680866,0.08203125
+shape__area_frac,Granulocito inmaduro,0.23548177,0.07565419,0.21386719
+shape__area_frac,Linfocito,0.163514,0.028864332,0.1616211
+shape__area_frac,Monocito,0.26673502,0.03979791,0.26220703
+shape__area_frac,Neutrófilo,0.1392399,0.020237008,0.1373291
+shape__area_frac,Plaquetas,0.038711753,0.01727001,0.03540039
+shape__circularity,Basófilo,0.48944387,0.15902455,0.47913772
+shape__circularity,Eosinófilo,0.42967635,0.18865415,0.4135551
+shape__circularity,Eritroblasto,0.8203537,0.19571304,0.89246833
+shape__circularity,Granulocito inmaduro,0.5781014,0.15749379,0.59291047
+shape__circularity,Linfocito,0.81360275,0.0976305,0.83572507
+shape__circularity,Monocito,0.52302474,0.140362,0.5292983
+shape__circularity,Neutrófilo,0.42477018,0.14255512,0.4024055
+shape__circularity,Plaquetas,0.66960025,0.21367759,0.6675515
+shape__eccentricity,Basófilo,0.50327605,0.15617564,0.50632966
+shape__eccentricity,Eosinófilo,0.5842028,0.20800045,0.56479245
+shape__eccentricity,Eritroblasto,0.43209103,0.1706257,0.40613732
+shape__eccentricity,Granulocito inmaduro,0.63315463,0.15781133,0.66264427
+shape__eccentricity,Linfocito,0.47604397,0.12814075,0.4857638
+shape__eccentricity,Monocito,0.6255335,0.15021282,0.6470507
+shape__eccentricity,Neutrófilo,0.76328653,0.12934616,0.7962047
+shape__eccentricity,Plaquetas,0.5620063,0.1828529,0.5579822
+shape__extent,Basófilo,0.6628763,0.059194632,0.6625717
+shape__extent,Eosinófilo,0.6311988,0.08403782,0.6397753
+shape__extent,Eritroblasto,0.74000984,0.057841085,0.74980134
+shape__extent,Granulocito inmaduro,0.6677441,0.06279983,0.67051214
+shape__extent,Linfocito,0.7282056,0.043156937,0.73282826
+shape__extent,Monocito,0.65760386,0.060872,0.65666944
+shape__extent,Neutrófilo,0.5817208,0.08081427,0.583002
+shape__extent,Plaquetas,0.6209337,0.10500836,0.63278544
+shape__largest_frac,Basófilo,0.24326497,0.0505379,0.23547363
+shape__largest_frac,Eosinófilo,0.22139892,0.08687357,0.23327637
+shape__largest_frac,Eritroblasto,0.09135254,0.038310874,0.079711914
+shape__largest_frac,Granulocito inmaduro,0.22807617,0.071366504,0.20581055
+shape__largest_frac,Linfocito,0.16049317,0.024113746,0.15942383
+shape__largest_frac,Monocito,0.2623063,0.036886714,0.2602539
+shape__largest_frac,Neutrófilo,0.13085286,0.024987476,0.13220215
+shape__largest_frac,Plaquetas,0.036075845,0.017571056,0.033691406
+shape__n_regions,Basófilo,2.6933334,1.9334986,2.0
+shape__n_regions,Eosinófilo,3.1766667,2.2926643,3.0
+shape__n_regions,Eritroblasto,1.66,1.4345474,1.0
+shape__n_regions,Granulocito inmaduro,2.9866667,2.6715062,2.0
+shape__n_regions,Linfocito,1.5933334,1.0254074,1.0
+shape__n_regions,Monocito,2.0366666,1.5502688,1.0
+shape__n_regions,Neutrófilo,1.28,0.7595105,1.0
+shape__n_regions,Plaquetas,1.71,1.0470057,1.0
+shape__nucleus_ratio,Basófilo,0.99799895,0.0033390233,0.99906325
+shape__nucleus_ratio,Eosinófilo,0.996674,0.006218448,1.0
+shape__nucleus_ratio,Eritroblasto,0.9997782,0.0010015906,1.0
+shape__nucleus_ratio,Granulocito inmaduro,0.9985678,0.004199512,1.0
+shape__nucleus_ratio,Linfocito,0.9998937,0.00053499924,1.0
+shape__nucleus_ratio,Monocito,0.9952051,0.008498833,0.99906147
+shape__nucleus_ratio,Neutrófilo,0.9951588,0.014432942,1.0
+shape__nucleus_ratio,Plaquetas,1.0,0.0,1.0
+shape__solidity,Basófilo,0.8744026,0.053970095,0.87777716
+shape__solidity,Eosinófilo,0.83691657,0.083864436,0.85522103
+shape__solidity,Eritroblasto,0.9372291,0.04296857,0.95162547
+shape__solidity,Granulocito inmaduro,0.8977878,0.04943092,0.9108215
+shape__solidity,Linfocito,0.943442,0.025324848,0.9500416
+shape__solidity,Monocito,0.8840746,0.04420354,0.8878398
+shape__solidity,Neutrófilo,0.79742396,0.07558264,0.7937811
+shape__solidity,Plaquetas,0.84020036,0.09934055,0.85714287

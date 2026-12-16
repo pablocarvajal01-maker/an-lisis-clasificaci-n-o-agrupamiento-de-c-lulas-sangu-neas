@@ -96,8 +96,11 @@ def make_pipeline(bundle):
     F = (F - F.mean(0)) / (F.std(0) + 1e-6)
     pic(F[:, :min(60, F.shape[1])], x + 3, Y0 + 24, 28, 18, cmap="RdBu_r")
     txt(x + 17, Y0 + 22.5, f"X ∈ ℝ^(N×{len(bundle['feature_cols'])})   (DataFrame de Pandas)", 7, ha="center")
-    txt(x + 2, Y0 + 18, "Grupos usados:\n" + "\n".join(f"• {g}" for g in bundle["groups"]) , 7.5)
-    ax.text(x + 18, Y0 + 3, "color/HSV · Sobel/Canny · LBP · HOG · forma (Otsu)", fontsize=6.5, ha="center", va="bottom", color=GRAY)
+    from src.features import GROUPS
+    dropped = [g for g in GROUPS if g not in bundle["groups"]]
+    txt(x + 2, Y0 + 18, "Grupos usados (Exp. 2):\n" + "\n".join(f"• {g}" for g in bundle["groups"])
+        + (f"\nDescartado: {', '.join(dropped)}" if dropped else ""), 7.5)
+    ax.text(x + 18, Y0 + 3, "Candidatos: color/HSV · Sobel/Canny · LBP · HOG · forma (Otsu)", fontsize=6.5, ha="center", va="bottom", color=GRAY)
 
     # 4 PCA
     x = xs[3]
@@ -111,7 +114,7 @@ def make_pipeline(bundle):
     b.plot(range(1, len(cum) + 1), cum, lw=1.5); b.set_ylim(0, 1.02)
     b.set_title("Varianza acumulada", fontsize=7, pad=2)
     txt(x + 2, Y0 + 44.5, f"Z = (X − μ)/σ · W_k    k = {k}", 8.5, fontweight="bold")
-    txt(x + 2, Y0 + 42, f"{len(bundle['feature_cols'])} → {k} dimensiones · {bundle['final']['varianza_acum']:.0%} de la varianza", 7.5, color=BLUE)
+    txt(x + 2, Y0 + 42, f"{len(bundle['feature_cols'])} → {k} dimensiones · {bundle['final']['varianza_acum']:.1%} de la varianza", 7.5, color=BLUE)
 
     # 5 clasificacion
     x = xs[4]

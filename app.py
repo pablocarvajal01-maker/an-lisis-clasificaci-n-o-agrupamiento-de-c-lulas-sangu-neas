@@ -264,16 +264,24 @@ def render_docs(svc, bundle, tables, k):
         st.caption("Prototipo académico; no es una herramienta de diagnóstico clínico.")
 
     with tabs[1]:
+        pp = bundle["prep_params"]
+        prep_txt = " + ".join([f"suavizado gaussiano σ={pp['smooth_sigma']:g}"] * (pp["smooth_sigma"] > 0)
+                              + ["CLAHE"] * bool(pp["equalize"])) or "sin filtros (solo normalización)"
         if sel.get("dentro_tolerancia", True):
             pca_just = (f"es la de **menor k** cuyo F1 de validación queda a menos de {sel.get('tolerancia', 0.01):.2f} "
                         f"del mejor resultado de todo el barrido (**{sel.get('mejor_global', '—')}**, "
                         f"F1 {sel.get('mejor_global_val_f1', float('nan')):.3f}), incluidas las opciones sin PCA. "
                         "Así PCA se usa porque rinde igual con muchas menos dimensiones, no por obligación.")
         else:
+            fin_row = sweep[(sweep["clasificador"] == fin["clf"]) & (sweep["k"] == fin["k"])]
+            in_ci = (len(fin_row) and "val_f1_ic_sup" in fin_row
+                     and fin_row["val_f1_ic_inf"].iloc[0] <= sel.get("mejor_global_val_f1", 9) <= fin_row["val_f1_ic_sup"].iloc[0])
             pca_just = (f"es la mejor opción con PCA, pero queda a más de {sel.get('tolerancia', 0.01):.2f} del mejor "
-                        f"resultado global (**{sel.get('mejor_global', '—')}**, F1 {sel.get('mejor_global_val_f1', float('nan')):.3f}). "
-                        "Se mantiene PCA porque el laboratorio lo exige y aporta interpretabilidad y velocidad; "
-                        "la pérdida se reporta en Resultados.")
+                        f"resultado global (**{sel.get('mejor_global', '—')}**, F1 {sel.get('mejor_global_val_f1', float('nan')):.3f})"
+                        + (", aunque ese valor cae dentro de su intervalo de confianza del 95 % en validación; la validación "
+                           "cruzada de Resultados precisa esta comparación" if in_ci else "")
+                        + ". Se mantiene PCA porque reduce las dimensiones, permite visualizar e interpretar el espacio "
+                        "de características y es parte del objetivo del laboratorio; la diferencia se discute en Resultados.")
         st.markdown(
             "### Técnicas\n"
             "- **Preprocesamiento:** normalización a [0,1], conversión RGB→gris/HSV, suavizado gaussiano y "
@@ -296,7 +304,7 @@ def render_docs(svc, bundle, tables, k):
             "(1 000 remuestreos del conjunto evaluado). **Empates:** si dos opciones difieren en menos de 0,01 de F1 "
             "se elige la más simple (menos operaciones de preprocesamiento, menos variables o menos componentes).\n\n"
             "### Decisiones y justificación\n"
-            f"- Preprocesamiento elegido: **{bundle['prep_params']}**.\n"
+            f"- Preprocesamiento elegido: **{prep_txt}**.\n"
             f"- Grupos de características: **{', '.join(bundle['groups'])}** ({d} variables).\n"
             f"- Configuración final: **{fin['clf']} + PCA k={fin['k']}**; {pca_just}\n"
             "- Todas las decisiones se toman con validación; el conjunto de prueba solo se usa al final.\n\n"
@@ -315,18 +323,34 @@ def render_docs(svc, bundle, tables, k):
         trend = ("mejora" if gain > 0.005 else "no cambia sustancialmente" if gain > -0.005 else "reduce levemente")
         md = ("### Aporte de PCA\n"
               f"Con **{fin['clf']}** sin PCA ({d} variables) el F1 macro de validación fue **{base['val_f1']:.3f}**; "
-              f"con PCA k={fin['k']} ({fin['varianza_acum']:.0%} de la varianza) fue **{fin['val_f1']:.3f}**. "
-              f"Es decir, PCA {trend} la métrica ({gain:+.3f}) usando {d / fin['k']:.0f} veces menos dimensiones. "
+              f"con PCA k={fin['k']} ({fin['varianza_acum']:.1%} de la varianza) fue **{fin['val_f1']:.3f}**. "
+              f"Es decir, PCA {trend} la métrica ({gain:+.3f}) usando {fin['k']} dimensiones en lugar de {d} "
+              f"({1 - fin['k'] / d:.0%} menos). "
               f"En test, el modelo final obtiene accuracy **{fin['test_acc']:.3f}** y F1 macro **{fin['test_f1']:.3f}** "
               f"({_fmt_ic(fin.get('test_f1_ic'))}).")
         if len(cv) == 2:
             a, b = cv.iloc[0], cv.iloc[1]
-            diff = b["f1_medio"] - a["f1_medio"]
-            verdict = ("la diferencia es menor que la variación entre particiones, así que no es concluyente"
-                       if abs(diff) < max(a["f1_desv"], b["f1_desv"]) else
-                       ("PCA rinde mejor de forma consistente" if diff > 0 else "sin PCA rinde mejor de forma consistente"))
+            parts = [c for c in cv.columns if c.startswith("particion_")]
+            wins = int((b[parts].astype(float).values > a[parts].astype(float).values).sum())
+            n = len(parts)
+            if wins in (0, n):
+                better = b["configuracion"] if wins == n else a["configuracion"]
+                verdict = (f"{better} es mejor en las {n} particiones (mismas particiones para ambas), así que la "
+                           "diferencia es pequeña pero consistente")
+            else:
+                verdict = f"{b['configuracion']} gana en {wins} de {n} particiones, así que la diferencia no es concluyente"
             md += (f" En validación cruzada: {a['configuracion']} {a['f1_medio']:.3f} ± {a['f1_desv']:.3f} frente a "
                    f"{b['configuracion']} {b['f1_medio']:.3f} ± {b['f1_desv']:.3f}; {verdict}.")
+        abl = tables["feature_ablation"]
+        if len(abl) and "Todas" in set(abl["conjunto"]):
+            allf = abl[abl["conjunto"] == "Todas"].iloc[0]
+            chosen = abl[abl["n_características"] == d]
+            if len(chosen) and chosen.iloc[0]["conjunto"] != "Todas":
+                ch = chosen.iloc[0]
+                md += (f"\n\n### Hallazgo de la ablación\nUsar todas las características ({int(allf['n_características'])}) "
+                       f"da F1 {allf['val_f1']:.3f}, pero **{ch['conjunto'].lower()}** ({d}) sube a **{ch['val_f1']:.3f}**. "
+                       "Más variables no siempre ayudan: un grupo muy grande y poco informativo domina el vector, "
+                       "agrega ruido y favorece el sobreajuste con pocas imágenes de entrenamiento.")
         md += ("\n\n### Dónde falla\n"
                f"La clase más difícil es **{rep.iloc[0]['clase']}** (F1={rep.iloc[0]['f1']:.2f}) y la más fácil "
                f"**{rep.iloc[-1]['clase']}** (F1={rep.iloc[-1]['f1']:.2f}).")
@@ -340,9 +364,15 @@ def render_docs(svc, bundle, tables, k):
             md += ". Son tipos con morfología parecida: el modelo se equivoca entre vecinos plausibles, no al azar."
         if len(sep):
             top = ", ".join(f"`{f}`" for f in sep["característica"].head(3))
+            meaning = {"color": "la intensidad y variación de la tinción (canales RGB)",
+                       "hsv": "la saturación y el tono de la tinción",
+                       "shape": "el tamaño y la forma de la célula y del núcleo"}
+            groups = list(dict.fromkeys(f.split("__")[0] for f in sep["característica"].head(6)))
+            desc = "; ".join(meaning[g] for g in groups if g in meaning)
             md += (f"\n\n### Qué separa a las clases\nSegún el análisis por clase hecho con Pandas, las "
-                   f"variables más discriminativas son {top}. Esto coincide con la intuición biológica: tamaño y "
-                   "forma de la célula y del núcleo, y la tinción del citoplasma.")
+                   f"variables más discriminativas son {top}. Entre las seis primeras aparecen: {desc}. "
+                   "Es coherente con cómo se distinguen estas células al microscopio: por cuánto y cómo se tiñen "
+                   "el núcleo y el citoplasma, y por su tamaño.")
         if len(anom):
             good = anom[anom["AUC"] >= 0.9]["alteración"].tolist()
             bad = anom[anom["AUC"] < 0.7]["alteración"].tolist()
@@ -351,10 +381,15 @@ def render_docs(svc, bundle, tables, k):
                    f"las falsas alarmas en imágenes normales son **{bundle.get('false_alarm', float('nan')):.1%}**. ")
             if good:
                 md += f"La alerta detecta bien: {', '.join(good).lower()}. "
+            if good:
+                det = anom[anom["AUC"] >= 0.9]["detección"]
+                md += (f"Aun así, con este umbral conservador solo se marca entre {det.min():.0%} y {det.max():.0%} "
+                       "de esas imágenes: el AUC indica que el error las separa bien, pero el umbral prioriza "
+                       "pocas falsas alarmas. ")
             if bad:
-                md += (f"No detecta: {', '.join(bad).lower()}; estas alteraciones eliminan detalle fino y la "
-                       "imagen resultante se reconstruye *mejor* con pocas componentes, así que el error baja en vez de subir. "
-                       "Es una limitación conocida de detectar anomalías solo con error de reconstrucción.")
+                md += (f"No detecta: {', '.join(bad).lower()}. Estas alteraciones quitan detalle fino o contraste, "
+                       "y una imagen más suave se reconstruye *mejor* con pocas componentes, así que el error baja "
+                       "en vez de subir. Es una limitación conocida de detectar anomalías solo con el error de reconstrucción.")
         md += ("\n\n### Limitaciones\n"
                "- Resolución baja y un solo conjunto de datos.\n"
                "- Características diseñadas a mano: los modelos profundos suelen rendir más.\n"

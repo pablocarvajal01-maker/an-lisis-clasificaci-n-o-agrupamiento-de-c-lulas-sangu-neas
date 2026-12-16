@@ -1,0 +1,4 @@
+split,n,Basófilo,Eosinófilo,Eritroblasto,Granulocito inmaduro,Linfocito,Monocito,Neutrófilo,Plaquetas
+train,2400,300,300,300,300,300,300,300,300
+val,800,100,100,100,100,100,100,100,100
+test,800,100,100,100,100,100,100,100,100
