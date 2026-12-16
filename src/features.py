@@ -1,93 +1,125 @@
-from __future__ import annotations
-
 import numpy as np
 import pandas as pd
-from skimage.feature import local_binary_pattern
-from skimage.filters import sobel
+from scipy import ndimage
+from skimage import feature, filters, measure
+
+GROUPS = ("color", "hsv", "edges", "lbp", "hog", "shape")
+
+
+def _otsu(x):
+    return x.min() if x.max() == x.min() else filters.threshold_otsu(x)
 
 
 class FeatureExtractor:
-    """Extrae descriptores de color, bordes y textura de imagenes celulares"""
-
-    def __init__(self, lbp_points: int = 8, lbp_radius: float = 1.0) -> None:
+    # un vector por imagen; cada columna se llama grupo__nombre
+    def __init__(self, groups=GROUPS, lbp_points=8, lbp_radius=1.0, hog_orientations=9):
+        self.groups = tuple(groups)
         self.lbp_points = lbp_points
         self.lbp_radius = lbp_radius
+        self.hog_orientations = hog_orientations
 
-    def extract_single_vector(
-        self,
-        rgb_img: np.ndarray,
-        gray_img: np.ndarray,
-        green_img: np.ndarray,
-    ) -> np.ndarray:
-        """Devuelve un vector 1D de caracteristicas para una imagen"""
-        feats: list[float] = []
+    def _color(self, p):
+        rgb, green = p["rgb"], p["green"]
+        names, vals = [], []
+        for c, ch in enumerate("rgb"):
+            names += [f"{ch}_mean", f"{ch}_std"]
+            vals += [rgb[..., c].mean(), rgb[..., c].std()]
+        for q in (10, 25, 50, 75, 90):
+            names.append(f"green_p{q}")
+            vals.append(np.percentile(green, q))
+        return names, vals
 
-        # 1. Media y desviacion estandar por canal RGB 
-        for c in range(3):
-            ch = rgb_img[..., c]
-            feats.append(float(np.mean(ch)))
-            feats.append(float(np.std(ch)))
+    def _hsv(self, p):
+        # el tono (H) es un ángulo: 0 y 1 son el mismo color (rojo). Su media aritmética no
+        # tiene sentido, así que se resume con estadística circular (media de cos y sen, y
+        # dispersión circular). Saturación y valor sí se promedian normalmente.
+        hsv = p["hsv"]
+        ang = 2 * np.pi * hsv[..., 0]
+        c, s = np.cos(ang).mean(), np.sin(ang).mean()
+        r = np.clip(np.hypot(c, s), 1e-9, 1.0)
+        names = ["h_cos_mean", "h_sin_mean", "h_circ_std"]
+        vals = [c, s, np.sqrt(-2 * np.log(r))]
+        for i, ch in ((1, "s"), (2, "v")):
+            names += [f"{ch}_mean", f"{ch}_std"]
+            vals += [hsv[..., i].mean(), hsv[..., i].std()]
+        return names, vals
 
-        # 2. Cuantiles del canal verde (5 valores)
-        feats.extend(
-            [float(v) for v in np.percentile(green_img, [10, 25, 50, 75, 90])]
+    def _edges(self, p):
+        gray = p["gray"]
+        sob = filters.sobel(gray)
+        names = ["sobel_mean", "sobel_std", "sobel_p90", "canny_density"]
+        vals = [sob.mean(), sob.std(), np.percentile(sob, 90), feature.canny(gray, sigma=1.0).mean()]
+        return names, vals
+
+    def _lbp(self, p):
+        g8 = (np.clip(p["gray"], 0, 1) * 255).astype(np.uint8)
+        lbp = feature.local_binary_pattern(g8, self.lbp_points, self.lbp_radius, method="uniform")
+        nb = self.lbp_points + 2
+        hist = np.histogram(lbp, bins=nb, range=(0, nb), density=True)[0]
+        return [f"bin{i}" for i in range(nb)], list(hist)
+
+    def _hog(self, p):
+        gray = p["gray"]
+        ppc = max(gray.shape[0] // 4, 4)
+        vec = feature.hog(
+            gray, orientations=self.hog_orientations, pixels_per_cell=(ppc, ppc),
+            cells_per_block=(2, 2), feature_vector=True,
         )
+        return [f"v{i}" for i in range(len(vec))], list(vec)
 
-        # 3. Magnitud de bordes con operador Sobel 3 valores
-        edges = sobel(gray_img)
-        feats.extend(
-            [
-                float(np.mean(edges)),
-                float(np.std(edges)),
-                float(np.percentile(edges, 90)),
-            ]
-        )
+    def _shape(self, p):
+        # segmenta la celula por saturacion con otsu y mide la region mas grande
+        names = ["area_frac", "largest_frac", "eccentricity", "solidity", "circularity",
+                 "n_regions", "extent", "nucleus_ratio"]
+        sat, green = p["hsv"][..., 1], p["green"]
+        mask = sat > _otsu(sat)
+        mask = ndimage.binary_fill_holes(ndimage.binary_opening(mask))
+        lab = measure.label(mask)
+        if lab.max() == 0:
+            return names, [0.0] * len(names)
+        big = max(measure.regionprops(lab), key=lambda r: r.area)
+        circ = 4 * np.pi * big.area / (big.perimeter ** 2 + 1e-6)
+        nuc = (green < _otsu(green)) & mask
+        vals = [mask.mean(), big.area / mask.size, big.eccentricity, big.solidity,
+                min(circ, 1.5), lab.max(), big.extent, nuc.sum() / max(mask.sum(), 1)]
+        return names, vals
 
-        # 4. Histograma normalizado de textura sobre escala de grises
-        gray_uint8 = np.clip(gray_img * 255.0, 0, 255).astype(np.uint8)
-        lbp = local_binary_pattern(
-            gray_uint8,
-            P=self.lbp_points,
-            R=self.lbp_radius,
-            method="uniform",
-        )
-        n_bins = self.lbp_points + 2
-        hist, _ = np.histogram(
-            lbp.ravel(), bins=n_bins, range=(0, n_bins), density=True
-        )
-        feats.extend([float(x) for x in hist])
+    def extract_one(self, p):
+        names, vals = [], []
+        for g in self.groups:
+            n, v = getattr(self, f"_{g}")(p)
+            names += [f"{g}__{x}" for x in n]
+            vals += [float(x) for x in v]
+        return names, np.array(vals, dtype=np.float32)
 
-        return np.array(feats, dtype=np.float32)
+    def transform(self, prep):
+        rows, names = [], None
+        for i in range(len(prep["gray"])):
+            names, vec = self.extract_one({k: v[i] for k, v in prep.items()})
+            rows.append(vec)
+        return pd.DataFrame(np.vstack(rows), columns=names)
 
-    def build_feature_dataframe(
-        self,
-        preprocessed: dict[str, np.ndarray],
-        labels: np.ndarray,
-    ) -> pd.DataFrame:
-        """Construye un DataFrame con todas las caracteristicas y la etiqueta"""
-        rgb_batch = preprocessed["rgb_norm"]
-        gray_batch = preprocessed["gray"]
-        green_batch = preprocessed["green"]
+    @staticmethod
+    def group_of(col):
+        return col.split("__")[0]
 
-        vectors = [
-            self.extract_single_vector(rgb_batch[i], gray_batch[i], green_batch[i])
-            for i in range(len(labels))
-        ]
-        X = np.vstack(vectors)
+    @staticmethod
+    def columns_for(columns, groups):
+        return [c for c in columns if FeatureExtractor.group_of(c) in groups]
 
-        n_rgb = 6
-        n_green = 5
-        n_edges = 3
-        n_lbp = X.shape[1] - (n_rgb + n_green + n_edges)
 
-        col_names = (
-            [f"rgb_mean_c{i}" for i in range(3)]
-            + [f"rgb_std_c{i}" for i in range(3)]
-            + [f"green_p{p}" for p in [10, 25, 50, 75, 90]]
-            + ["sobel_mean", "sobel_std", "sobel_p90"]
-            + [f"lbp_bin_{i}" for i in range(n_lbp)]
-        )
+def class_feature_stats(features, labels, class_names, groups=("shape", "color", "hsv")):
+    """Resumen por tipo de célula con Pandas: media y desviación de las características
+    interpretables (forma y color) agrupadas por clase. Sirve para explicar qué distingue
+    a cada célula y por qué algunas se confunden."""
+    cols = [c for c in features.columns if FeatureExtractor.group_of(c) in groups]
+    df = features[cols].copy()
+    df["clase"] = pd.Categorical([class_names[int(l)] for l in labels], categories=class_names)
+    long = df.melt(id_vars="clase", var_name="característica", value_name="valor")
+    stats = (long.groupby(["característica", "clase"], observed=True)["valor"]
+             .agg(media="mean", desv="std", mediana="median").reset_index())
+    # razón de separación (varianza entre clases / varianza dentro de clases) por característica
+    sep = (df.groupby("clase", observed=True)[cols].mean().var()
+           / df.groupby("clase", observed=True)[cols].var().mean()).rename("separabilidad")
+    return stats, sep.sort_values(ascending=False).reset_index().rename(columns={"index": "característica"})
 
-        df = pd.DataFrame(X, columns=col_names)
-        df["label"] = labels
-        return df
