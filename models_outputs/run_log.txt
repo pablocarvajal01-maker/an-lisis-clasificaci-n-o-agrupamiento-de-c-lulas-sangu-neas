@@ -1,11 +1,11 @@
 === Entorno de ejecucion ===
-fecha: 2026-12-16 19:38:00
+fecha: 2026-12-16 20:02:34
 host: DESKTOP-HOU7I1D
 sistema: Windows-10-10.0.19045-SP0
 cpus: 6
 python 3.13.15 | numpy 2.5.5 | pandas 3.1.2 | sklearn 1.10.0 | skimage 0.26.0
 datos sinteticos: False | tamaño imagen: 64 | muestras: {'train': 2400, 'val': 800, 'test': 800}
-entorno declarado: Equipo local del equipo de trabajo (el servidor UCN no estuvo disponible)
+entorno declarado: Equipo local del grupo; no se usó el servidor UCN porque el grupo no logró conectarse a él a tiempo
 
 === Datos ===
 split    n  Basófilo  Eosinófilo  Eritroblasto  Granulocito inmaduro  Linfocito  Monocito  Neutrófilo  Plaquetas
@@ -14,10 +14,10 @@ train 2400       300         300           300                   300        300 
  test  800       100         100           100                   100        100       100         100        100
 
 === Experimento 1: preprocesamiento ===
-  Base                         val_f1=0.865 (25.3s)
-  Suavizado gaussiano (σ=1)    val_f1=0.857 (24.3s)
-  CLAHE                        val_f1=0.855 (33.8s)
-  Suavizado + CLAHE            val_f1=0.868 (34.6s)
+  Base                         val_f1=0.865 (25.1s)
+  Suavizado gaussiano (σ=1)    val_f1=0.857 (27.0s)
+  CLAHE                        val_f1=0.855 (39.7s)
+  Suavizado + CLAHE            val_f1=0.868 (39.6s)
   -> preprocesamiento elegido: Base (el más simple a menos de 0.01 del mejor F1)
 
 === Experimento 2: grupos de características ===
@@ -132,4 +132,4 @@ Colores invertidos 0.949189    0.44625     0.018084
           Oclusión 0.987845    0.88000     0.024054
 falsas alarmas en imágenes normales de prueba: 1.4% (umbral = percentil 99)
 
-Tiempo total: 153.1s
+Tiempo total: 170.2s

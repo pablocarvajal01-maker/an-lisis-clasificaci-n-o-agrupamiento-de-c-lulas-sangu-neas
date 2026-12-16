@@ -29,5 +29,7 @@ CLASS_NAMES = [
 ]
 
 # Dónde se ejecutó la experimentación (se muestra en la app y en run_log.txt).
-# El servidor UCN no estuvo disponible para este laboratorio; se declara con transparencia.
-ENTORNO_EXPERIMENTOS = "Equipo local del equipo de trabajo (el servidor UCN no estuvo disponible)"
+# La experimentación no se ejecutó en el servidor UCN: el grupo no logró conectarse a él a tiempo.
+# Se declara con transparencia en run_log.txt y en la aplicación.
+ENTORNO_EXPERIMENTOS = ("Equipo local del grupo; no se usó el servidor UCN porque el grupo "
+                        "no logró conectarse a él a tiempo")

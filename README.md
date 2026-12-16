@@ -5,8 +5,8 @@ características clásicas de visión por computador, **PCA** y una aplicación 
 La aplicación es la documentación del proyecto: contiene introducción, metodología, diseño de software,
 resultados, discusión, conclusiones y referencias.
 
-> **Nota sobre el entorno de ejecución.** El servidor UCN no estuvo disponible para este laboratorio.
-> La experimentación se ejecutó en un equipo local del grupo; `run_log.txt` y la aplicación registran
+> **Nota sobre el entorno de ejecución.** La experimentación no se ejecutó en el servidor UCN: el grupo
+> no logró conectarse a él a tiempo. Se ejecutó en un equipo local del grupo; `run_log.txt` y la aplicación registran
 > el nombre real del equipo, el sistema operativo, la versión de Python, la fecha y el tiempo total.
 > El flujo no depende del equipo: los mismos comandos funcionan en el servidor (ver más abajo).
 
